@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and role information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "intern"] },
+        "profile": {
+          "type": "object",
+          "properties": {
+            "phone": { "type": "string" },
+            "address": { "type": "string" },
+            "college": { "type": "string" },
+            "degree": { "type": "string" },
+            "graduationYear": { "type": "string" },
+            "experience": { "type": "string" }
+          }
+        }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Internship": {
+      "title": "Internship",
+      "description": "Available internship tracks",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["frontend", "backend", "fullstack"] },
+        "fee": { "type": "number", "description": "Registration fee for the internship" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "category", "fee"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "User enrollment in an internship",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "internshipId": { "type": "string" },
+        "duration": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "utr": { "type": "string" },
+        "screenshotUrl": { "type": "string" },
+        "enrolledAt": { "type": "string", "format": "date-time" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "internId": { "type": "string" }
+      },
+      "required": ["userId", "internshipId", "duration", "paymentStatus"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Tasks assigned during internship",
+      "type": "object",
+      "properties": {
+        "internshipId": { "type": "string" },
+        "dayNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["internshipId", "dayNumber", "title"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Task submission by intern",
+      "type": "object",
+      "properties": {
+        "enrollmentId": { "type": "string" },
+        "taskId": { "type": "string" },
+        "codeLink": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["enrollmentId", "taskId", "codeLink", "status"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "System-wide announcements from admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["info", "warning", "success"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "type", "createdAt", "expiresAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Automatic system notifications for users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["payment", "task", "approval", "completion"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications"
+    },
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/internships/{id}": { "schema": "Internship", "description": "Internship tracks" },
+    "/enrollments/{id}": { "schema": "Enrollment", "description": "User enrollments" },
+    "/tasks/{id}": { "schema": "Task", "description": "Internship tasks" },
+    "/submissions/{id}": { "schema": "Submission", "description": "Task submissions" },
+    "/announcements/{id}": { "schema": "Announcement", "description": "System announcements" }
+  }
+}

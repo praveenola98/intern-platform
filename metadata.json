@@ -1,0 +1,5 @@
+{
+  "name": "CodeQiro WebSolution Internship Portal",
+  "description": "A comprehensive internship management portal for CodeQiro WebSolution featuring intern registration, internship enrollment, manual payment verification, task management, and certificate generation with QR codes.",
+  "requestFramePermissions": []
+}
